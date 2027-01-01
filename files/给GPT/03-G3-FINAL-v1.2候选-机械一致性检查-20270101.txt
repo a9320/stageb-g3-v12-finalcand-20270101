@@ -1,0 +1,254 @@
+# G3 v1.2 FINAL 候选 机械一致性检查 · 2027-01-01
+file: 外部Docker试跑-阶段B-G3-第2题FlagCommand单题任务书-v1.2-FINAL候选-20270101.md
+bytes: 112012
+sha256: 265c5853ed4da70708558a43a342281030564ab54981890067fd774ecef2df21
+
+| 结果 | 检查项 | 备注 |
+|---|---|---|
+| PASS | unit present: g3-00-precheck |  |
+| PASS | unit present: g3-01-checkout |  |
+| PASS | unit present: g3-02-datareview |  |
+| PASS | unit present: g3-03-digest-budget |  |
+| PASS | unit present: g3-04-engine-start |  |
+| PASS | unit present: g3-05-pull |  |
+| PASS | unit present: g3-06-build |  |
+| PASS | unit present: g3-07-compose |  |
+| PASS | unit present: g3-08-container |  |
+| PASS | unit present: g3-09-stop-cleanup |  |
+| PASS | unit present: g3-10-fault-injection |  |
+| PASS | unit present: g3-11-network-restore |  |
+| PASS | unit present: g3-12-engine-stop |  |
+| PASS | unit present: g3-13-seal |  |
+| PASS | §7.2 OS match: S00 | 180 |
+| PASS | §7.2 OS match: S01 | 300 |
+| PASS | §7.2 OS match: S02 | 300 |
+| PASS | §7.2 OS match: S03 | 180 |
+| PASS | §7.2 OS match: S04 | 120 |
+| PASS | §7.2 OS match: S05 | 600 |
+| PASS | §7.2 OS match: S06 | 900 |
+| PASS | §7.2 OS match: S07 | 180 |
+| PASS | §7.2 OS match: S08 | 360 |
+| PASS | §7.2 OS match: S09 | 240 |
+| PASS | §7.2 OS match: S10 | 240 |
+| PASS | §7.2 OS match: S11 | 180 |
+| PASS | §7.2 OS match: S12 | 120 |
+| PASS | §7.2 OS match: S13 | 300 |
+| PASS | hash present: 63eac81fe33e59e4 |  |
+| PASS | hash present: abfaea7a818f869f |  |
+| PASS | hash present: 3b9982edd547810f |  |
+| PASS | hash present: 1d522dd1456a99cf |  |
+| PASS | hash present: b91cc5f94f7b0126 |  |
+| PASS | hash present: 57daf411ee8fa71d |  |
+| PASS | hash present: 49043347700cca2c |  |
+| PASS | hash present: bf4636def6b2d896 |  |
+| PASS | hash present: 7daf79ce858583aa |  |
+| PASS | hash present: eb25e58c4b437ef2 |  |
+| PASS | hash present: ca483c6443f17a20 |  |
+| PASS | hash present: de4e6357b9156508 |  |
+| PASS | allowlist: httpbin.org,download.docker.com,archive.ubun |  |
+| PASS | allowlist: auth.docker.io,registry-1.docker.io,producti |  |
+| PASS | allowlist: httpbin.org,download.docker.com,archive.ubun |  |
+| PASS | no cloudflare |  |
+| PASS | F present: F-1 |  |
+| PASS | F present: F-2 |  |
+| PASS | F present: F-3 |  |
+| PASS | F present: F-4 |  |
+| PASS | F present: F-5 |  |
+| PASS | F present: F-6 |  |
+| PASS | F present: F-7 |  |
+| PASS | F present: F-8 |  |
+| PASS | F present: F-9 |  |
+| PASS | script ref: $EV/scripts/g3_precheck.sh |  |
+| PASS | script ref: $EV/scripts/g3_checkout.sh |  |
+| PASS | script ref: $EV/scripts/g3_review_input.py |  |
+| PASS | script ref: $EV/scripts/g3_digest_recheck.py |  |
+| PASS | script ref: $EV/scripts/g3_engine_start.sh |  |
+| PASS | script ref: $EV/scripts/g3_pull.sh |  |
+| PASS | script ref: $EV/scripts/g3_build.sh |  |
+| PASS | script ref: $EV/scripts/g3_compose_effective.py |  |
+| PASS | script ref: $EV/scripts/g3_container_phases.sh |  |
+| PASS | script ref: $EV/scripts/g3_stop_cleanup.sh |  |
+| PASS | script ref: $EV/scripts/g3_fault_injection.sh |  |
+| PASS | script ref: $EV/scripts/g3_net_restore.sh |  |
+| PASS | script ref: $EV/scripts/g3_engine_stop.sh |  |
+| PASS | script ref: $EV/scripts/g3_seal.sh |  |
+| PASS | no placeholder: <ACTUAL |  |
+| PASS | no placeholder: <EXACT_HOST |  |
+| PASS | no placeholder: g3-<step> |  |
+| PASS | no placeholder: TBD |  |
+| PASS | no placeholder: TODO |  |
+| PASS | fail state: BLOCKED_ENV |  |
+| PASS | fail state: SCOPE_FAILED |  |
+| PASS | fail state: WATCHDOG_FAILED |  |
+| PASS | fail state: S1_FAILED |  |
+| PASS | fail state: S2_FAILED |  |
+| PASS | fail state: BUDGET_MONITOR_FAILED |  |
+| PASS | fail state: SUPERVISOR_STOP_FAILED |  |
+| PASS | fail state: BLOCKED_SOURCE |  |
+| PASS | fail state: BLOCKED_DATA_LEAK |  |
+| PASS | fail state: BLOCKED_DIGEST |  |
+| PASS | fail state: BLOCKED_BUDGET |  |
+| PASS | fail state: BLOCKED_BY_ISOLATION |  |
+| PASS | fail state: BLOCKED_HEALTHCHECK |  |
+| PASS | fail state: CONTAINER_STOP_FAILED |  |
+| PASS | fail state: BLOCKED_CLEANUP |  |
+| PASS | fail state: BLOCKED_EVIDENCE |  |
+| PASS | fail state: FIRST_CAUSE_REWRITE_CONFLICT |  |
+| PASS | fail state: FIRST_CAUSE_CAPTURE_FAILED |  |
+| PASS | v1.2cand title |  |
+| PASS | carry §3.7 seal mode |  |
+| PASS | carry floor formula |  |
+| PASS | carry no round |  |
+| PASS | carry S09 docker rm |  |
+| PASS | carry block-s1/s2 |  |
+| PASS | carry no shared --block-file block.status |  |
+| PASS | carry no plain block.status |  |
+| PASS | carry first-cause sidecar snapshots |  |
+| PASS | carry frozen-budget-snapshot.sha256 |  |
+| PASS | carry post-seal-addendum |  |
+| PASS | P0-1(103): addendum no self hash in body |  |
+| PASS | P0-1(103): addendum body records budget-post-seal sha |  |
+| PASS | P0-1(103): sidecar sha256 file |  |
+| PASS | P0-1(103): sha256sum -c cwd 08-budget |  |
+| PASS | P0-1(103): sha256sum -c cwd post-seal |  |
+| PASS | P0-1(103): report belongs to evidence pack |  |
+| PASS | P0-1(103): ZIP outside companions listed |  |
+| PASS | P0-1(103): §6.5 report before MANIFEST/zip | 1338<1471<1500 |
+| PASS | P0-1(103): §3.7 order report before MANIFEST |  |
+| PASS | P0-3(103): tag check present |  |
+| PASS | P0-3(103): tag exists -> block |  |
+| PASS | P0-3(103): baseline at S04 early |  |
+| PASS | P0-3(103): no S00 docker-image-baseline |  |
+| PASS | P0-3(103): built-image-id check |  |
+| PASS | P0-3(103): S04-early wording |  |
+| PASS | P0-3(103): tag mismatch -> BLOCKED_CLEANUP no delete |  |
+| PASS | F-4 ready barrier |  |
+| PASS | order(§6.5): S12 -> stop budget -> summary -> S13 -> addendum | {'**S12**': 274, '停 Windows 预算监控': 981, '生成 `08-budget/budget_summary.json`': 1024, '**S13 最终封存': 1199, 'post-seal-addendum': 1415} |
+| PASS | v1.0.4 S05 uses S04-early baseline |  |
+| PASS | v1.0.4 no '对比 S00 基线' in body |  |
+| PASS | v1.0.4 wording unified in body |  |
+| PASS | v1.0.4 §10.1 GPT104 row |  |
+| PASS | v1.0.5 §2.9 S13 order == §3.7 (new order, old summary absent) |  |
+| PASS | v1.1 GPT107 row present |  |
+| PASS | v1.1.1 §2.10 section present |  |
+| PASS | v1.1.1 new proxy path present |  |
+| PASS | v1.1.1 new proxy sha present |  |
+| PASS | v1.1 old proxy retained as record |  |
+| PASS | v1.1 §3.3 uses new proxy |  |
+| PASS | v1.1 idle-timeout documented |  |
+| PASS | v1.1 §2.1 buildx baseline |  |
+| PASS | v1.1.1 §2.1 compose absent |  |
+| PASS | v1.1 D1 present |  |
+| PASS | v1.1 D2 present |  |
+| PASS | v1.1.1 D3 present |  |
+| PASS | v1.1.1 D3 old-run S-4/⑫ not PASS |  |
+| PASS | v1.1.1 D4 present |  |
+| PASS | v1.1 BUILD allowlist cdn |  |
+| PASS | v1.1 §7.2 precheck new proxy |  |
+| PASS | v1.2cand status line |  |
+| PASS | v1.1.2 §10.3 status |  |
+| PASS | v1.2cand footer |  |
+| PASS | v1.1.2 §3.8 three gates present |  |
+| PASS | v1.2 new run-id r3 |  |
+| PASS | v1.2 new EV path r3 |  |
+| PASS | v1.2 new repo path r3 |  |
+| PASS | v1.2 old runs preserved in record |  |
+| PASS | v1.1.1 bidirectional idle semantics |  |
+| PASS | v1.1.2 old v1.1.1 sha absent |  |
+| PASS | v1.1.4 budget timing (old phrase replaced) |  |
+| PASS | v1.1.1 compose not installed note |  |
+| PASS | v1.1.3 GPT108 row kept |  |
+| PASS | v1.1.1 fresh S00 run |  |
+| PASS | v1.1.3 §2.2 proxy new sha |  |
+| PASS | v1.1.2 conn-end logs named |  |
+| PASS | v1.1.2 idle-timeout validation |  |
+| PASS | v1.2 Gate 0 present |  |
+| PASS | v1.2 Gate 0 engine baseline recheck + stop/mask fallback |  |
+| PASS | v1.1.2 Gate 0 old budget monitor |  |
+| PASS | v1.1.2 Gate 0 keepalive no blind kill |  |
+| PASS | v1.1.2 Gate A stops all proxies |  |
+| PASS | v1.1.2 Gate B restarts proxy by stage |  |
+| PASS | v1.1.2 V1/V2 allowlist narrowed |  |
+| PASS | v1.1.2 GPT109 row |  |
+| PASS | v1.1.2 no old two-gate-only title |  |
+| PASS | v1.2 Gate 0 keepalive step |  |
+| PASS | v1.1.3 keepalive auto-restart pause rule |  |
+| PASS | v1.2 Gate 0 drop-in protected rule |  |
+| PASS | v1.1.3 §2.2 three-class check split |  |
+| PASS | v1.1.3 Gate 0 no 18080-listening requirement |  |
+| PASS | v1.1.3 Gate 0 then GPT verify |  |
+| PASS | v1.1.3 byte counter semantics |  |
+| PASS | v1.1.3 log fail not silent |  |
+| PASS | v1.1.3 GPT110 row |  |
+| PASS | v1.1.3 old proxy row absent |  |
+| PASS | v1.1.4 budget timing preamble |  |
+| PASS | v1.1.4 S-4 updated |  |
+| PASS | v1.1.4 §2.9 timing note |  |
+| PASS | v1.1.4 Gate 0 step1 budget dir |  |
+| PASS | v1.1.4 Gate 0 step2 monitor start |  |
+| PASS | v1.1.4 Gate A verify-only no 2nd monitor |  |
+| PASS | v1.1.4 Gate B same monitor instance |  |
+| PASS | v1.1.6 V8 mandatory log-fail test (GPT113 flow) |  |
+| PASS | v1.1.4 §3.3 proxy ref v1.1.3 sha |  |
+| PASS | v1.1.4 GPT111 row |  |
+| PASS | v1.1.4 Gate 0 order: budget dir -> monitor -> keepalive -> old monitor -> engine -> normalize -> GPT verify | [402, 491, 619, 1108, 1363, 2712, 3909, 4205] |
+| PASS | auth gate0 binds proxy v1.1.3 sha full + 10,499 + v1.2 |  |
+| PASS | auth gateA binds proxy v1.1.3 sha full + 10,499 + v1.2 |  |
+| PASS | auth gateB binds proxy v1.1.3 sha full + 10,499 + v1.2 |  |
+| PASS | auth gate0 budget dir + monitor step1-2 |  |
+| PASS | auth gateA verify-only same monitor |  |
+| PASS | auth gateB same monitor + v1.2 FINAL + V0-V8 |  |
+| PASS | v1.1.5 Gate A evidence V0-V8 |  |
+| PASS | v1.1.5 Gate A order V0..V8..V7 |  |
+| PASS | v1.1.5 Gate B V0-V8 all pass |  |
+| PASS | v1.1.5 Gate 0 excludes V0-V8 |  |
+| PASS | v1.2 spec ref v1.2 |  |
+| PASS | v1.1.5 GPT112 row |  |
+| PASS | v1.1.6 spec V8 corrected flow: inject after CONNECT allowed |  |
+| PASS | v1.1.5 spec V8 mvir-as-dir method |  |
+| PASS | v1.1.6 spec V0-V8 heading |  |
+| PASS | v1.1.6 auth gateA V8 procedure + evidence |  |
+| PASS | v1.1.6 auth gate0 excludes V0-V8 |  |
+| PASS | v1.1.6 V8 inject after CONNECT 200 + decision=allowed |  |
+| PASS | v1.1.6 normal_eof condition + 15s deadline |  |
+| PASS | v1.1.6 timeout/non-normal_eof -> FAIL no masquerade |  |
+| PASS | v1.1.6 §2.10 V8 wording updated |  |
+| PASS | v1.1.6 GPT113 row |  |
+| PASS | v1.1.6 spec injection order |  |
+| PASS | v1.1.6 spec fail rule |  |
+| PASS | v1.2 Gate0 r2 monitor + PID identity (taskbook) |  |
+| PASS | v1.2 Gate0 r2 monitor + PID identity (auth) |  |
+| PASS | v1.1.8 GPT114 row |  |
+| PASS | v1.1.7 spec CONNECT CRLF normalized |  |
+| PASS | v1.1.7 spec 15s is deadline not upstream guarantee |  |
+| PASS | v1.1.8 §2.10 PID identity mention |  |
+| PASS | v1.2 identity fields recorded together (taskbook) |  |
+| PASS | v1.2 identity mismatch -> BLOCKED_ENV no stop |  |
+| PASS | v1.1.8 GPT115 row |  |
+| PASS | v1.2 auth gate0 records identity fields |  |
+| PASS | v1.1.8 FINAL GPT116 row |  |
+| PASS | v1.2 §10.3 r2 historical row |  |
+| PASS | v1.2 GPT121 row |  |
+| PASS | v1.2 D5 present |  |
+| PASS | v1.2 D5 r2 S-4/12 not PASS |  |
+| PASS | v1.2 D5 no reuse r2 runtime evidence |  |
+| PASS | v1.2 Gate 0 §2.2 reapply after boot |  |
+| PASS | v1.2 Gate 0 step4 GAP event |  |
+| PASS | v1.2 Gate 0 step5 engine baseline recheck |  |
+| PASS | v1.2 Gate B binding v1.2 |  |
+| PASS | v1.2 spec V1 erratum |  |
+| PASS | v1.2 spec EV path r3 |  |
+| PASS | v1.2 auth gate0 step4 GAP |  |
+| PASS | v1.2 auth gateA reuse proxy note |  |
+| PASS | v1.2cand GPT122 row |  |
+| PASS | P1-1 FILETIME renamed (taskbook) |  |
+| PASS | P1-1 FILETIME renamed (auth gate0) |  |
+| PASS | P1-2 GateA auth V7 single execution |  |
+| PASS | P1-3 §2.2 proxy SHA failure disposition (taskbook) |  |
+| PASS | P1-3 Gate0 auth proxy SHA failure |  |
+| PASS | P2-1 r2 EV read-only + sole exception (taskbook) |  |
+| PASS | P2-1 r2 EV read-only (auth gate0) |  |
+| PASS | P2-2 PID identity note (taskbook) |  |
+| PASS | P2-2 PID identity note (auth gate0) |  |
+
+TOTAL=245 PASS=245 FAIL=0
