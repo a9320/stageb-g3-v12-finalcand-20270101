@@ -1,0 +1,157 @@
+GPT建议122 · G3 v1.2 草案（r3）授权前复核报告
+日期：2027-01-01
+仓库：https://github.com/a9320/stageb-g3-v12-draft-20270101
+
+一、总裁定
+
+结论：NEEDS SMALL REVISION（小范围修订后可进入 FINAL 冻结复核）。
+当前不接受原样冻结 v1.2；Gate 0 / Gate A / Gate B 均维持 NOT AUTHORIZED。
+
+总体方向接受：
+- r3 使用新 run-id：g3-r3-20270101；新 EV：ic27-tmp/g3-r3-20270101/；WSL repo/build-context：/root/g3-r3/repo、/root/g3-r3/build-context。
+- r2 的 BUDGET_MONITOR_GAP 保留为历史事实；r2 的 S-4 与验收⑫不得 PASS。
+- r2 的 Gate 0/A PASS 不得挪用为 r3 的运行时连续性证据；r3 从 Gate 0 重建监控，并重新走三段授权。
+- §3.8 在 WSL 随宿主重启停止的现状下，要求启动后重新执行 §2.2 基础隔离复验，时序合理。
+- 规格 v1.2 纳入 GPT120 的 V1 同口径替代判据，方向正确。
+- Gate B 明确从 S00 起完整执行，不复用 r2 的运行时证据，正确。
+
+冻结前需修正以下问题。
+
+二、必须修订项
+
+P1-1：BUDGET_MONITOR_GAP.json 的 FILETIME 字段语义不准确
+位置：
+- 任务书 §3.8 Gate 0 ④(b)
+- Gate 0 授权文本 ④(b)
+
+现文将 134431996576110310 记为 last_sample_FILETIME；但同一任务书 §3.8 ④(a) 将该值称为 r2 进程身份核验使用的 proc_start_utc_filetime。GPT建议121明确给出的最后有效样本字段是 last_sample_ts、last_sample_index、last_sample_pid；没有证明该 FILETIME 是“样本自身的 FILETIME”。
+
+建议：
+- 将字段改为 monitor_process_start_utc_filetime（或 proc_start_utc_filetime），并明确其来源是旧监控进程身份记录；
+- 保留 last_sample_ts=2026-12-31T23:21:09.344735+08:00、last_sample_index=875、last_sample_pid=18552；
+- 不要把进程启动时间伪装成样本采样时间；
+- 若确有独立的 sample FILETIME 字段，必须从原始样本/状态文件核实后再单独记录，不能复用进程 FILETIME。
+
+这是证据字段语义问题，应在冻结前修正。
+
+P1-2：Gate A 授权文本重复授权 V7 收尾
+位置：05-GateA-auth-draft-v1.2.md「一、授权对象与范围」第 3、4 项。
+
+第 3 项的验证顺序已写为：
+V0 → V1 → V2a → V2b → V2c → V3 → V4 → V5 → V6 → V8 → V7 收尾。
+紧接着第 4 项又单独要求 V7 收尾（停止 18080/18081/18082 并确认无监听）。
+
+建议二选一，优先保留结构清晰的独立第 4 项：
+- 第 3 项的顺序写至 V8，不再包含 V7；
+- 第 4 项单独执行一次 V7 收尾。
+或反过来：第 3 项保留完整顺序，第 4 项删除。
+不得保留两处都像是需要执行的重复指令。
+
+P1-3：Gate 0 的 §2.2 代理 SHA 核验缺少明确失败处置
+位置：
+- 任务书 §2.2「每次发行版启动后」
+- §3.8 Gate 0 ②→③ 插入步骤
+- 04-Gate0-auth-draft-v1.2.md 第 3 项及第 5 项
+
+§2.2 要求发行版启动后核验隔离脚本与 G3 专用代理文件 SHA，再应用隔离规则。Gate 0 授权文本第 5 项则只要求只读记录 /root/g3/g3_allowlist_proxy.py 是否存在及 SHA，预期为 r2 Gate A 已部署的 v1.1.3，但没有明确文件缺失或 SHA 不符时的最终状态。
+
+建议明确：
+- 若 /root/g3/g3_allowlist_proxy.py 存在且 SHA 精确等于 de4e6357b9156508c425c01f9cb585f5975de6fd69fea5787690ab462b5481ae：只读核验并继续；
+- 若缺失、不可读或 SHA 不符：BLOCKED_ENV，停止 Gate 0，不得在 Gate 0 内部署、修复或覆盖；
+- 代理部署/复用的处置留在 Gate A 授权范围内。
+这样才能消除 §2.2 与 Gate 0 “只读记录”之间的执行歧义。
+
+三、建议补严项（非新增 Gate）
+
+P2-1：统一 r2 EV 的“只读”表述并写明唯一例外
+D5、说明文件和 Gate 0 授权文本都强调 r2 EV 只读；但 Gate 0 ④(b)又明确允许新增 BUDGET_MONITOR_GAP.json。
+建议统一写成：
+“r2 EV 中既有文件全部保持原样；仅在 Gate 0 ④(b) 获准新增一次独立 BUDGET_MONITOR_GAP.json。除此之外不修改、覆盖、删除或重写任何 r2 文件。”
+这样比笼统写“r2 EV 只读”更准确，也不会与唯一获准新增的事件文件冲突。
+
+P2-2：PID 18552 复核可补充“按完整身份识别旧进程”
+当前先查 PID 18552，再在 PID 存在时按 ExecutablePath、Name/ProcessName、完整命令行、启动时间和旧 EV 路径联合核验，整体 fail-closed 是安全的。
+可补一句：PID 数字本身不是进程身份；只有完整身份与 r2 记录相符，才认定为旧 r2 监控进程。若 PID 已被其他进程复用，不得停止该进程；按 BLOCKED_ENV 保留证据并交用户/GPT裁定。
+这能避免把 PID 复用误解为旧监控仍存活。
+
+四、六项复核问题逐项答复
+
+1. r3 run-id / EV / WSL 路径 / 标签 / §7.1 变量同步
+接受。检查任务书正文后，当前执行路径已迁移为 r3：
+- run-id：g3-r3-20270101
+- EV_WIN：D:\desk-top\NVIDIA DGX Spark黑客松\ic27-tmp\g3-r3-20270101
+- EV：/mnt/d/desk-top/NVIDIA DGX Spark黑客松/ic27-tmp/g3-r3-20270101
+- repo：/root/g3-r3/repo
+- build-context：/root/g3-r3/build-context
+- 运行标签：run-id=g3-r3-20270101
+未发现这些当前执行路径仍错误指向 r2。出现 r2 的位置属于 D5、历史记录、PID/EV 复核和旧 run 保留说明，属于有意保留，不应机械替换。
+
+2. §2.10 D5 的历史边界
+核心裁定准确：
+- r2 GAP 成立；
+- r2 的 S-4 / 验收⑫ 不得 PASS；
+- r2 Gate 0/A PASS 不得挪用；
+- r2 的运行时连续性证据不得复用；
+- v1.1.3 代理代码可以作为静态材料沿用，但必须在 r3 Gate A 重新核验。
+建议按 P2-1 把“只读”限定为既有文件不动、仅允许新增 GAP 事件文件。
+
+3. §3.8 Gate 0 八步适配
+总体接受，步骤逻辑合理：
+新 EV 预算目录 → 启动 r3 Windows 预算监控并确认首样本 ≤10s → WSL 启动后立即重做 §2.2 隔离复验 → keepalive 识别 → r2 监控身份复核及 GAP 事件落盘 → Docker Engine 基线复核/必要时按旧规则安全归一化 → r3 环境归一化 → 交 GPT 核验。
+其中：
+(a) WSL 启动后、任何其他 Gate 0 WSL 操作前重做隔离复验：接受。
+(b) r2 PID 18552 身份复核、GAP 事件独立落盘、既有 EV 文件不动：接受，但须修正 P1-1 字段语义。
+(c) Engine 以 inactive/masked 基线复核为主，异常才有序 stop+mask；drop-in 仅精确匹配才删：接受。
+(d) keepalive 不存在记录 NOT FOUND，不直接杀：接受。
+(e) WSL + Windows 两侧记录代理停止态：接受。
+另需补齐 P1-3 的代理 SHA 缺失/不符处理。
+
+4. 规格 v1.2 与三份授权文本同步
+总体同步：
+- 规格 EV 路径已指向 r3；
+- V1 已采用 GPT120 同口径替代判据，代理接收字节仅佐证；
+- Gate A / Gate B 均引用代理 v1.1.3 正确 SHA；
+- Gate B 绑定 v1.2 FINAL 的版本意图正确；
+- 三段授权的前后置关系明确。
+但 Gate A 授权文本 V7 重复（P1-2），Gate 0 代理 SHA 失败处置不足（P1-3），因此不能判定授权文本完全可直接使用。
+
+5. 是否同意冻结 v1.2 FINAL
+暂不同意原样冻结。
+完成 P1-1、P1-2、P1-3 后：
+a. 回填最终字节数与 SHA-256；
+b. 更新三份授权文本的绑定信息，统一绑定同一份 v1.2 FINAL；
+c. 对 FINAL 文件全文重新运行机械一致性检查；
+d. 机械检查应增加上述三个修订的针对性检查，特别是“V7 只出现一次执行指令”和“FILETIME 字段语义”；
+e. 再提交冻结候选供最终核验。
+冻结本身不构成任何执行授权。
+
+6. 最小 P0 修订要求
+未发现需要新增 Gate、扩大 S00–S13 范围或改变核心执行架构的重大 P0。
+但 P1-1 至 P1-3 是冻结前必须关闭的授权/证据精度问题。修正前不建议签发 FINAL ACCEPTED。
+
+五、当前授权与现场状态
+
+本次仅进行 GitHub 仓库只读文档审查，没有执行本机、WSL、Docker、代理或预算监控操作。
+按用户提供的现场状态：
+- r2 EV 未动；
+- r3 预算监控未启动；
+- WSL 三发行版未启动；
+- Gate 0 / Gate A / Gate B 均 NOT AUTHORIZED；
+- 未执行 S00–S13。
+本报告不改变任何授权状态，也不构成 Gate 0 授权。
+
+六、审查范围与限制
+
+已读取仓库树及以下文档内容：
+- 00-说明与提问.md
+- 01-任务书 v1.2 草案（107,732 B）
+- 02-专用代理规格 v1.2（9,886 B）
+- 03-机械一致性检查（235/235）
+- 04-Gate 0 授权文本
+- 05-Gate A 授权文本
+- 06-Gate B 授权文本
+- 07-GPT建议121
+- 08-修订落点对照
+- PACKAGE_MANIFEST.md
+
+235/235 PASS 作为静态机械一致性结果予以确认其报告内容，但不代表本次重新执行了其检查脚本，也不代表执行环境验证。GitHub 仓库内的 RAR 二进制未在本次审查中下载并独立重算 SHA-256；本报告主要基于仓库内可读取的文档与 manifest。
